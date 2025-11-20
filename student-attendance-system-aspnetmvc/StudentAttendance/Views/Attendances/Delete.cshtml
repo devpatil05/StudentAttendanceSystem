@@ -1,0 +1,14 @@
+@model StudentAttendance.Models.Attendance
+@{
+    ViewData["Title"] = "Delete Attendance";
+}
+
+<h2>Delete Attendance</h2>
+
+<p>Are you sure you want to delete attendance record for date <strong>@Model.Date.ToShortDateString()</strong>?</p>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a class="btn btn-secondary" href="/Attendances">Cancel</a>
+</form>

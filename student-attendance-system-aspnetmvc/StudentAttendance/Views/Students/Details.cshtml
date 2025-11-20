@@ -1,0 +1,28 @@
+@model StudentAttendance.Models.Student
+@{
+    ViewData["Title"] = "Student Details";
+    var attendances = ViewBag.Attendances as IEnumerable<StudentAttendance.Models.Attendance>;
+}
+
+<h2>@Model.Name</h2>
+<p><strong>Email:</strong> @Model.Email</p>
+<p><strong>Class:</strong> @Model.Class</p>
+
+<h4>Attendance Records</h4>
+<table class="table">
+    <thead><tr><th>Date</th><th>Present</th></tr></thead>
+    <tbody>
+    @if (attendances != null)
+    {
+        foreach(var a in attendances)
+        {
+            <tr>
+                <td>@a.Date.ToShortDateString()</td>
+                <td>@(a.IsPresent ? "Yes" : "No")</td>
+            </tr>
+        }
+    }
+    </tbody>
+</table>
+
+<a class="btn btn-secondary" href="/Students">Back</a>

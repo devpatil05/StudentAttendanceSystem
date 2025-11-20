@@ -1,0 +1,28 @@
+@model IEnumerable<StudentAttendance.Models.Attendance>
+@{
+    ViewData["Title"] = "Attendances";
+    var students = ViewBag.Students as IEnumerable<StudentAttendance.Models.Student>;
+}
+
+<h1>Attendances for @((DateTime)ViewBag.Date).ToShortDateString()</h1>
+
+<p><a class="btn btn-primary" href="/Attendances/Create">Mark Attendance</a></p>
+
+<table class="table table-striped">
+    <thead><tr><th>#</th><th>Student</th><th>Date</th><th>Present</th><th></th></tr></thead>
+    <tbody>
+    @foreach(var a in Model)
+    {
+        var student = students?.FirstOrDefault(s => s.Id == a.StudentId);
+        <tr>
+            <td>@a.Id</td>
+            <td>@(student?.Name ?? "Unknown")</td>
+            <td>@a.Date.ToShortDateString()</td>
+            <td>@(a.IsPresent ? "Yes" : "No")</td>
+            <td>
+                <a class="btn btn-sm btn-danger" href="/Attendances/Delete/@a.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
